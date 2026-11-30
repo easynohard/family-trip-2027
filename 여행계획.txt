@@ -49,11 +49,11 @@ https://www.agoda.com/ko-kr/accom/property?propertyId=12528366&countryId=205&fin
 1/6 피렌체 14:30 -> 피사, 피사 17:30 -> 피렌체
 피렌체 숙소 (확정, 1/6~1/8 2박):
 https://www.agoda.com/ko-kr/hotel-albani-firenze/hotel/florence-it.html?countryId=205&finalPriceView=1&isShowMobileAppPrice=false&cid=1922887&numberOfBedrooms=&familyMode=false&adults=4&children=0&rooms=1&maxRooms=0&checkIn=2027-01-6&isCalendarCallout=false&childAges=&numberOfGuest=0&missingChildAges=false&travellerType=3&showReviewSubmissionEntry=false&currencyCode=KRW&isFreeOccSearch=false&tag=f7739694-dbb7-41bd-aa27-be7c942ce354&flightSearchCriteria=%5Bobject+Object%5D&tspTypes=9%2C8&los=2&searchrequestid=32145ea7-1cda-42ab-9690-f8c3ce057756&ds=g%2BMetYflt1hx4Jv6
-1/6 오후: 피사 당일치기 (산타마리아 노벨라·야경 투어는 1/7로 이동)
-1/7 피렌체: 오전 09:30 김정아 우피치 가이드 투어, 오후 아카데미아, 두오모 광장, 산타마리아 노벨라, 베키오 다리, 17:00 김정아 야경 투어
+1/6 오후: 피사 당일치기, 세부 일정은 직접 계획 (산타마리아 노벨라는 1/7로 이동)
+1/7 피렌체: 오전 09:30 김정아 우피치 가이드 투어, 오후 아카데미아, 두오모 광장, 산타마리아 노벨라, 미켈란젤로 광장 일몰, 베키오 다리 (김정아 야경 투어는 제외)
 투어 예약: https://tour.yanolja.com/tna/products/50f904fc-9820-4721-aafc-75d5ec5417e4?startDate=2027-01-07&endDate=2027-01-07&selectedDate=2027-01-07
 
-1/8 06:45 파리행 비행기 (출발/도착 공항·항공사 확인). 기존 Vueling 13:10편 대체
+1/8 피렌체(FLR) 06:45 -> 파리 오를리(ORY), 가격 추후 기재. 기존 Vueling 13:10편 대체
 1/8 17:50 루브르 야간 개장 투어 (2시간)
 1/9 09:30 오르세 미술관
 1/10 10:00 베르사유, 15:00 에스파스 리쇼
