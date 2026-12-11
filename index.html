@@ -230,6 +230,27 @@
   .todo ul { padding-left: 20px; }
   .todo li { margin: 4px 0; color: var(--text-muted); }
 
+  /* 준비물 체크리스트 */
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .pack-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px 16px 10px;
+  }
+  .pack-box .ck-h { font-size: 0.95rem; }
+  .pack-box .ck-list li { color: var(--text); }
+  .pack-count {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-left: 6px;
+  }
+
   /* 수하물 규정 카드 */
   table.cmp { min-width: 600px; }
   table.cmp td { white-space: normal; vertical-align: top; width: 40%; }
@@ -769,6 +790,122 @@
       </ul>
   </div>
 
+  <div class="todo checklist" id="packList">
+    <h2 style="margin-top:0;">준비물 체크리스트 <span class="pack-count" id="packCount"></span></h2>
+    <p class="note" style="margin-top:0;">4명 기준. 체크 상태는 이 브라우저에만 저장됩니다. 액체류·보조배터리 규정은 아래 수하물 규정 참고.</p>
+    <div class="pack-grid">
+      <div class="pack-box">
+        <h3 class="ck-h">📄 서류·예약</h3>
+        <ul class="ck-list">
+          <li><label><input type="checkbox" data-ck="p01"> 여권 (4명, 유효기간 6개월 이상 남았는지 확인)</label></li>
+          <li><label><input type="checkbox" data-ck="p02"> 여권 사본·여권용 사진 2장 (분실 대비, 여권과 따로 보관)</label></li>
+          <li><label><input type="checkbox" data-ck="p03"> 항공 e-티켓 — 아시아나 2구간 · Vueling 2구간 (모바일 탑승권)</label></li>
+          <li><label><input type="checkbox" data-ck="p04"> 이딸로 기차표 (1/6 로마 11:55 → 피렌체 13:31)</label></li>
+          <li><label><input type="checkbox" data-ck="p05"> 숙소 예약 확인서 4곳 (바르셀로나·로마·피렌체·파리)</label></li>
+          <li><label><input type="checkbox" data-ck="p06"> 투어·입장권 바우처 (사그라다·바티칸·콜로세움·우피치·아카데미아·루브르·오르세·오랑주리·베르사유·에펠탑·바토 파리지앵)</label></li>
+          <li><label><input type="checkbox" data-ck="p07"> 여행자 보험 가입 · 보험증서(영문)</label></li>
+          <li><label><input type="checkbox" data-ck="p08"> ETIAS(유럽 여행허가) 시행 여부 출발 전 확인</label></li>
+        </ul>
+      </div>
+      <div class="pack-box">
+        <h3 class="ck-h">💳 돈·카드</h3>
+        <ul class="ck-list">
+          <li><label><input type="checkbox" data-ck="p09"> 해외결제 카드 (트래블카드 등) 1인 1장 이상</label></li>
+          <li><label><input type="checkbox" data-ck="p10"> 예비 신용카드 (VISA·Mastercard, 카드사 해외결제 차단 해제)</label></li>
+          <li><label><input type="checkbox" data-ck="p11"> 유로 현금 소액 (팁·유료 화장실·숙소 도시세 현장 결제)</label></li>
+          <li><label><input type="checkbox" data-ck="p12"> 동전지갑</label></li>
+        </ul>
+      </div>
+      <div class="pack-box">
+        <h3 class="ck-h">🔌 전자기기</h3>
+        <ul class="ck-list">
+          <li><label><input type="checkbox" data-ck="p13"> 휴대폰·충전 케이블 (여분 1개)</label></li>
+          <li><label><input type="checkbox" data-ck="p14"> 멀티 USB 충전기 (4명 동시 충전)</label></li>
+          <li><label><input type="checkbox" data-ck="p15"> 여행용 멀티탭</label></li>
+          <li><label><input type="checkbox" data-ck="p16"> 유럽 변환 어댑터 (이탈리아는 구멍이 작은 콘센트가 있어 꼭 챙기기)</label></li>
+          <li><label><input type="checkbox" data-ck="p17"> 보조배터리 — 1인 2개 이하·100Wh 이하·하나씩 지퍼백 (기내 반입만)</label></li>
+          <li><label><input type="checkbox" data-ck="p18"> 유심·eSIM (4명, 스페인·이탈리아·프랑스 사용 가능한 유럽 상품)</label></li>
+          <li><label><input type="checkbox" data-ck="p19"> 이어폰</label></li>
+          <li><label><input type="checkbox" data-ck="p20"> 카메라·메모리카드 (선택)</label></li>
+        </ul>
+      </div>
+      <div class="pack-box">
+        <h3 class="ck-h">🧥 옷 (1월: 파리 0~7°C, 로마·바르셀로나 5~14°C)</h3>
+        <ul class="ck-list">
+          <li><label><input type="checkbox" data-ck="p21"> 따뜻한 겉옷 (패딩·코트)</label></li>
+          <li><label><input type="checkbox" data-ck="p22"> 경량 패딩·니트·플리스 (겹쳐 입기)</label></li>
+          <li><label><input type="checkbox" data-ck="p23"> 발열 내의 (히트텍 등)</label></li>
+          <li><label><input type="checkbox" data-ck="p24"> 바지·상의 (세탁 고려 5~6일분)</label></li>
+          <li><label><input type="checkbox" data-ck="p25"> 속옷·양말 (세탁 고려 5~6일분)</label></li>
+          <li><label><input type="checkbox" data-ck="p26"> 잠옷</label></li>
+          <li><label><input type="checkbox" data-ck="p27"> 목도리·장갑·모자</label></li>
+          <li><label><input type="checkbox" data-ck="p28"> 많이 걸어도 편한 운동화 (방수면 더 좋음)</label></li>
+          <li><label><input type="checkbox" data-ck="p29"> 숙소용 실내 슬리퍼</label></li>
+          <li><label><input type="checkbox" data-ck="p30"> 접이식 우산 (파리 비 대비)</label></li>
+        </ul>
+      </div>
+      <div class="pack-box">
+        <h3 class="ck-h">🧴 세면·화장품</h3>
+        <ul class="ck-list">
+          <li><label><input type="checkbox" data-ck="p31"> 1L 투명 지퍼백 1인 1개 (기내 액체류, 용기당 100ml 이하)</label></li>
+          <li><label><input type="checkbox" data-ck="p32"> 칫솔·치약 (유럽 숙소엔 대부분 없음)</label></li>
+          <li><label><input type="checkbox" data-ck="p33"> 샴푸·바디워시 소분 용기</label></li>
+          <li><label><input type="checkbox" data-ck="p34"> 보습크림·핸드크림·립밤 (겨울 건조)</label></li>
+          <li><label><input type="checkbox" data-ck="p35"> 선크림·화장품·클렌징</label></li>
+          <li><label><input type="checkbox" data-ck="p36"> 면도기</label></li>
+          <li><label><input type="checkbox" data-ck="p37"> 빗·머리끈</label></li>
+          <li><label><input type="checkbox" data-ck="p38"> 손톱깎이 (위탁 수하물에)</label></li>
+          <li><label><input type="checkbox" data-ck="p39"> 물티슈·휴대용 휴지</label></li>
+          <li><label><input type="checkbox" data-ck="p40"> 손소독제</label></li>
+        </ul>
+      </div>
+      <div class="pack-box">
+        <h3 class="ck-h">💊 상비약</h3>
+        <ul class="ck-list">
+          <li><label><input type="checkbox" data-ck="p41"> 개인 복용약 + 영문 처방전·소견서</label></li>
+          <li><label><input type="checkbox" data-ck="p42"> 해열진통제·종합감기약</label></li>
+          <li><label><input type="checkbox" data-ck="p43"> 소화제·지사제</label></li>
+          <li><label><input type="checkbox" data-ck="p44"> 밴드·파스·연고</label></li>
+          <li><label><input type="checkbox" data-ck="p45"> 인공눈물</label></li>
+          <li><label><input type="checkbox" data-ck="p46"> 마스크</label></li>
+        </ul>
+      </div>
+      <div class="pack-box">
+        <h3 class="ck-h">✈️ 기내·이동</h3>
+        <ul class="ck-list">
+          <li><label><input type="checkbox" data-ck="p47"> 목베개·안대·귀마개 (장거리 13시간대)</label></li>
+          <li><label><input type="checkbox" data-ck="p48"> 기내용 슬리퍼</label></li>
+          <li><label><input type="checkbox" data-ck="p49"> 빈 물병 (보안검색 후 채우기)</label></li>
+          <li><label><input type="checkbox" data-ck="p50"> 휴대용 수하물 저울 (Vueling 15·20·25kg 확인용)</label></li>
+          <li><label><input type="checkbox" data-ck="p51"> 캐리어 네임태그·자물쇠(TSA)</label></li>
+          <li><label><input type="checkbox" data-ck="p52"> 앞좌석 아래 들어가는 기내 가방 (Vueling 40×30×20cm)</label></li>
+          <li><label><input type="checkbox" data-ck="p53"> 소매치기 대비 지퍼 달린 크로스백·휴대폰 스트랩</label></li>
+        </ul>
+      </div>
+      <div class="pack-box">
+        <h3 class="ck-h">🧺 생활·기타</h3>
+        <ul class="ck-list">
+          <li><label><input type="checkbox" data-ck="p54"> 에코백·장바구니 (유럽은 비닐봉지 유료)</label></li>
+          <li><label><input type="checkbox" data-ck="p55"> 여분 지퍼백·비닐봉지 (젖은 옷·빨래)</label></li>
+          <li><label><input type="checkbox" data-ck="p56"> 세탁망·여행용 세제 소량</label></li>
+          <li><label><input type="checkbox" data-ck="p57"> 빨래집게·휴대용 빨랫줄</label></li>
+          <li><label><input type="checkbox" data-ck="p58"> 한국 간식·컵라면·김 (고기 든 반찬·육포는 유럽 반입 제한)</label></li>
+          <li><label><input type="checkbox" data-ck="p59"> 볼펜</label></li>
+        </ul>
+      </div>
+      <div class="pack-box">
+        <h3 class="ck-h">📱 출발 전 설치할 앱</h3>
+        <ul class="ck-list">
+          <li><label><input type="checkbox" data-ck="p60"> 구글 지도 (도시별 오프라인 지도 저장)</label></li>
+          <li><label><input type="checkbox" data-ck="p61"> 번역 앱 (파파고·구글 번역)</label></li>
+          <li><label><input type="checkbox" data-ck="p62"> 택시 앱 (Uber·FreeNow)</label></li>
+          <li><label><input type="checkbox" data-ck="p63"> 아시아나·Vueling 앱 (모바일 탑승권)</label></li>
+          <li><label><input type="checkbox" data-ck="p64"> 이딸로(Italo) 앱</label></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <h2>수하물 규정</h2>
   <p class="subtitle" style="margin-bottom:14px;">보유 캐리어</p>
   <div class="table-scroll">
@@ -1185,6 +1322,18 @@
         try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
       });
     });
+  })();
+  (function () {
+    var box = document.getElementById("packList");
+    var out = document.getElementById("packCount");
+    if (!box || !out) return;
+    function update() {
+      var all = box.querySelectorAll("input[data-ck]");
+      var done = box.querySelectorAll("input[data-ck]:checked");
+      out.textContent = done.length + " / " + all.length;
+    }
+    box.addEventListener("change", update);
+    update();
   })();
 </script>
 </body>
