@@ -231,31 +231,18 @@
   .todo li { margin: 4px 0; color: var(--text-muted); }
 
   /* 수하물 규정 카드 */
-  .bag-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
-    margin-top: 14px;
-  }
-  .bag-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
+  table.cmp { min-width: 600px; }
+  table.cmp td { white-space: normal; vertical-align: top; width: 40%; }
+  table.cmp td.item { width: 20%; white-space: nowrap; font-weight: 600; }
+  table.cmp tr.grp th {
+    background: var(--bg);
+    color: var(--text);
     font-size: 0.86rem;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
   }
-  .bag-card h3 {
-    font-size: 0.95rem;
-    margin: 0 0 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .bag-card ul { margin: 0; padding-left: 18px; }
-  .bag-card li { margin: 5px 0; }
-  .bag-card li.ok::marker { color: #3f8f5a; }
-  .bag-card li.no::marker { color: #c05b4d; }
-  .bag-card .muted { color: var(--text-muted); font-size: 0.8rem; }
+  table.cmp .no { color: #c05b4d; font-weight: 700; }
+  table.cmp .na { color: var(--text-muted); }
   .bag-tip {
     margin-top: 12px;
     padding: 10px 14px;
@@ -846,39 +833,37 @@
   </div>
   <p class="bag-tip">무게에는 <strong>빈 캐리어 무게도 포함</strong>됩니다. 28인치(빈 무게 5.5kg)에 엄마 15kg이면 실제로 넣을 수 있는 짐은 약 9.5kg — 1/3에는 가벼운 짐을 엄마 가방에 넣으세요. 28인치(3면 합 156cm)는 158cm 기준을 통과합니다.</p>
 
-  <div class="bag-grid">
-    <div class="bag-card">
-      <h3>💧 기내 반입 액체류</h3>
-      <ul>
-        <li class="ok">용기 하나당 <strong>100ml 이하</strong>만 가능</li>
-        <li class="no">100ml 넘는 용기는 내용물이 조금만 남아도 반입 불가</li>
-        <li class="ok">모든 용기를 <strong>1L 투명 지퍼백 1개</strong>에 넣고 지퍼를 완전히 잠그기 (1인 1개)</li>
-        <li>보안검색대에서 지퍼백을 꺼내 노트북과 함께 바구니에 따로 올리기</li>
-      </ul>
-      <p class="muted" style="margin:8px 0 0;">물·음료·화장품·향수·치약·젤·스프레이 모두 해당. 100ml 넘는 화장품·향수는 위탁 수하물로.</p>
-    </div>
-    <div class="bag-card">
-      <h3>✅ 액체류 예외</h3>
-      <ul>
-        <li><strong>면세점 구매품</strong>: 영수증이 든 보안봉투(STEB)에 밀봉된 상태면 100ml 넘어도 가능</li>
-        <li><strong>의약품</strong>: 비행 중 필요한 액체 약은 제한 예외 (처방전·영문 소견서 지참 권장)</li>
-        <li><strong>유아식</strong>: 이유식·분유 예외</li>
-      </ul>
-    </div>
-    <div class="bag-card">
-      <h3>🔋 보조배터리 (Vueling)</h3>
-      <ul>
-        <li class="no"><strong>위탁 수하물에 절대 넣지 말 것</strong> — 기내 반입만 가능</li>
-        <li class="ok">100Wh 이하(약 27,000mAh 이하): 1인 <strong>최대 2개</strong></li>
-        <li>100~160Wh: 항공사 사전 승인 필요 · 160Wh 초과: 전면 금지</li>
-        <li class="no">머리 위 선반 X → 몸에 지니거나 앞좌석 주머니에</li>
-        <li class="no">비행 중 보조배터리로 충전하기·보조배터리 충전하기 <strong>모두 금지</strong></li>
-        <li>단자는 파우치·절연 테이프로 가리기. 파손·개조 배터리는 반입 거부</li>
-      </ul>
-      <p class="muted" style="margin:8px 0 0;">탑승 전 공항에서 휴대폰을 미리 완충해 두세요.</p>
-    </div>
+  <p class="subtitle" style="margin:18px 0 10px;">액체류·보조배터리 규정 비교 (Vueling vs 대한항공)</p>
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>항목</th><th>Vueling (1/3·1/8 유럽 내)</th><th>대한항공 (국제선)</th></tr></thead>
+      <tbody>
+        <tr class="grp"><th colspan="3">💧 기내 반입 액체류</th></tr>
+        <tr><td class="item">용기 하나당</td><td><strong>100ml 이하</strong><br>100ml 넘는 용기는 내용물이 조금만 남아도 불가</td><td><strong>100ml 이하</strong></td></tr>
+        <tr><td class="item">지퍼백</td><td>1L 이하 투명 지퍼백 1개, 지퍼 완전히 잠금 (1인 1개)</td><td>총 1L 비닐 지퍼백 1개 (1인 1개)</td></tr>
+        <tr><td class="item">대상</td><td>물·음료·화장품·향수·치약·젤·스프레이</td><td>음료·식품·화장품 등 액체(스프레이 포함)·젤·크림</td></tr>
+        <tr><td class="item">보안검색</td><td>지퍼백을 꺼내 노트북 등과 함께 바구니에 따로</td><td class="na">별도 안내 없음</td></tr>
+        <tr><td class="item">위탁할 때</td><td>100ml 넘는 화장품·향수는 위탁 수하물로</td><td>향수·헤어스프레이 등: 용기당 <strong>500ml 이하, 1인 2L 이하</strong><br>술(24~70도): 1인 5L까지</td></tr>
+        <tr><td class="item">손소독제</td><td class="na">별도 안내 없음</td><td>에탄올 손소독제 100ml 이하 용기로 1인 총 500ml까지 기내 가능</td></tr>
+
+        <tr class="grp"><th colspan="3">✅ 액체류 예외</th></tr>
+        <tr><td class="item">면세점 구매품</td><td>영수증과 함께 보안봉투(STEB)에 밀봉되어 있으면 100ml 초과 가능<br><span class="na">Fly Light 운임은 가방 1개라 쇼핑백도 가방 안에</span></td><td class="na">별도 안내 없음</td></tr>
+        <tr><td class="item">의약품</td><td>비행 중 필요한 액체 의약품은 예외 (처방전·영문 소견서 권장)</td><td>여행 중 필요한 개인용 의약품은 소량 기내 반입 가능</td></tr>
+        <tr><td class="item">유아식</td><td>이유식·분유 예외</td><td class="na">별도 안내 없음</td></tr>
+
+        <tr class="grp"><th colspan="3">🔋 보조배터리</th></tr>
+        <tr><td class="item">위탁 수하물</td><td><span class="no">금지</span> — 기내 반입만</td><td><span class="no">금지</span> — 기내 반입만</td></tr>
+        <tr><td class="item">100Wh 이하<br><span class="na" style="font-weight:400;">약 27,000mAh</span></td><td>1인 <strong>최대 2개</strong></td><td>1인 <strong>2개</strong></td></tr>
+        <tr><td class="item">100~160Wh</td><td>항공사 사전 승인, 최대 2개</td><td>항공사 승인 필요, 100Wh 이하와 <strong>합쳐서 총 2개</strong></td></tr>
+        <tr><td class="item">160Wh 초과</td><td><span class="no">금지</span></td><td><span class="no">운송 불가</span></td></tr>
+        <tr><td class="item">기내 사용·충전</td><td><span class="no">전면 금지</span> (보조배터리로 폰 충전, 보조배터리 충전 모두)</td><td><span class="no">엄격히 금지</span> (의료기기 POC·CPAP용만 예외)</td></tr>
+        <tr><td class="item">보관 위치</td><td>머리 위 선반 X → 몸에 지니거나 앞좌석 주머니</td><td>기내 선반 보관 엄격히 금지 → 직접 휴대</td></tr>
+        <tr><td class="item">단자 보호</td><td>원래 포장·개별 파우치·절연 테이프<br>파손·개조 배터리는 반입 거부</td><td>절연 테이프 또는 <strong>배터리 1개당 지퍼 투명 비닐백 1개</strong></td></tr>
+      </tbody>
+    </table>
   </div>
-  <p class="note">아시아나 기내 반입 제한 물품: <a href="https://www.koreanair.com/contents/plan-your-travel/baggage/restricted-item" target="_blank" rel="noopener">대한항공 기내 반입 제한 물품 안내</a> · 액체류 100ml·1L 지퍼백 규정은 유럽·한국 공항 보안검색에 공통으로 적용됩니다.</p>
+  <p class="bag-tip">두 항공사 모두 통과하려면: 보조배터리는 <strong>1인 2개 이하(각 100Wh 이하)</strong>, 하나씩 작은 지퍼백에 넣어 몸에 지니기. 기내에서는 쓸 수 없으니 탑승 전 공항에서 휴대폰을 완충해 두세요.</p>
+  <p class="note">출처: Vueling 규정(가족 정리 내용), <a href="https://www.koreanair.com/contents/plan-your-travel/baggage/restricted-item" target="_blank" rel="noopener">대한항공 운송 제한 물품 안내</a> (2026-12-11 확인). "별도 안내 없음"은 해당 페이지에 내용이 없다는 뜻이며, 공항 보안검색 기준은 따로 적용될 수 있습니다.</p>
 
   <h2>예상 경비</h2>
   <p class="subtitle" style="margin-bottom:14px;">4인 가족. 항공권은 2026-10-08 확정 노선·가격 반영, 숙소·식비는 추정</p>
