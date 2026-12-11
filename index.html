@@ -230,6 +230,54 @@
   .todo ul { padding-left: 20px; }
   .todo li { margin: 4px 0; color: var(--text-muted); }
 
+  /* 수하물 규정 카드 */
+  .bag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .bag-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.86rem;
+  }
+  .bag-card h3 {
+    font-size: 0.95rem;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bag-card ul { margin: 0; padding-left: 18px; }
+  .bag-card li { margin: 5px 0; }
+  .bag-card li.ok::marker { color: #3f8f5a; }
+  .bag-card li.no::marker { color: #c05b4d; }
+  .bag-card .muted { color: var(--text-muted); font-size: 0.8rem; }
+  .bag-tip {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-left: 4px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.85rem;
+  }
+  .kg {
+    display: inline-block;
+    min-width: 46px;
+    text-align: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .kg.rome { background: var(--rome-bg); color: var(--rome-text); }
+  .kg.paris { background: var(--paris-bg); color: var(--paris-text); }
+  table.bag td, table.bag th { vertical-align: top; }
+  table.bag td.wrap-cell { min-width: 200px; }
+
   .note {
     margin-top: 24px;
     font-size: 0.8rem;
@@ -498,7 +546,7 @@
         </tr>
         <tr class="rome">
           <td>01-03 (일)</td><td>Day 3</td><td>바르셀로나 → 로마</td>
-          <td class="wrap-cell">Vueling VY6016 바르셀로나 19:05→로마 FCO 20:50. 16:30경 벤 택시로 공항 이동(17:05 전 도착). 로마 숙소 약 22:30 도착</td><td>로마</td><td class="wrap-cell">항공편 변경(VY6016). 바르셀로나 숙소 짐 맡기기 가능. 위탁 3개는 요금제 확인. 로마 숙소에 늦은 체크인 통보, 공항→숙소 택시 €55</td>
+          <td class="wrap-cell">Vueling VY6016 바르셀로나 19:05→로마 FCO 20:50. 16:30경 벤 택시로 공항 이동(17:05 전 도착). 로마 숙소 약 22:30 도착</td><td>로마</td><td class="wrap-cell">항공편 변경(VY6016). 바르셀로나 숙소 짐 맡기기 가능. 위탁 3개 구매 완료(20·20·15kg, 아래 수하물 규정). 로마 숙소에 늦은 체크인 통보, 공항→숙소 택시 €55</td>
         </tr>
         <tr class="rome">
           <td>01-04 (월)</td><td>Day 4</td><td>로마</td>
@@ -603,7 +651,7 @@
     <h2 style="margin-top:0;">TODO</h2>
     <ul>
       <li>항공권 예매 (가격은 4명 합계): 인천→바르셀로나 아시아나 1/1 12:00→18:55 (약 360만원) / 바르셀로나→로마 Vueling VY6016 1/3 19:05→20:50 (요금 확인 필요) / 피렌체(FLR)→파리 오를리(ORY) 1/8 06:45 (가격 추후 기재) / 파리→인천 아시아나 1/12 21:00→1/13 17:20 (약 370만원)</li>
-      <li>Vueling 2구간 요금제별 위탁수하물 포함 여부 확인 (캐리어 3개)</li>
+      <li style="text-decoration:line-through;">Vueling 2구간 위탁수하물 구매 — 1/3 20·20·15kg, 1/8 25·25·20kg (가방 3개)</li>
       <li>1/6 이딸로 Roma Termini 11:55 → Firenze S.M.N. 13:30 예매 확인</li>
       <li>1/8 04:30 기상 — 피렌체 공항(FLR)까지 새벽 택시 예약 (06:45 출발)</li>
       <li>1/10 15:00 에스파스 리쇼 전시 일정·입장 예약 확인</li>
@@ -772,17 +820,65 @@
       </tbody>
     </table>
   </div>
-  <p class="subtitle" style="margin:14px 0;">유럽 내 저비용항공사별 수하물 규정</p>
+  <p class="subtitle" style="margin:18px 0 10px;">항공사별 한눈에 보기 (크기는 바퀴·손잡이 포함)</p>
   <div class="table-scroll">
-    <table>
-      <thead><tr><th>항공사</th><th>구간</th><th>기내 수하물</th><th>큰 기내 수하물</th><th>위탁 수하물</th></tr></thead>
+    <table class="bag">
+      <thead><tr><th></th><th>아시아나 (인천↔유럽)</th><th>Vueling (유럽 내)</th></tr></thead>
       <tbody>
-        <tr><td>Vueling</td><td class="wrap-cell">1/3 바르셀로나→로마 (1/8 FLR→ORY 06:45편은 항공사 확인)</td><td>40×30×20cm, 무료(1인 1개)</td><td>55×40×20cm, 10kg (요금제별)</td><td class="wrap-cell">15~30kg, 3면 합 158cm 이하 (요금제별 포함/별도구매)</td></tr>
-        <tr><td>wizz (예비 후보)</td><td>-</td><td>40×30×20cm, 무료</td><td>55×40×23cm, 10kg</td><td>20kg</td></tr>
+        <tr><td><strong>구간</strong></td><td class="wrap-cell">1/1 인천→바르셀로나<br>1/12 파리→인천</td><td class="wrap-cell">1/3 바르셀로나→로마 (VY6016)<br>1/8 피렌체(FLR)→파리 오를리(ORY)</td></tr>
+        <tr><td><strong>기내 가방</strong></td><td class="wrap-cell">1인 1개 · <strong>10kg</strong> 이내<br>55×40×20cm 또는 3면 합 115cm 이내</td><td class="wrap-cell">1인 1개 · <strong>40×30×20cm</strong> (앞좌석 아래)<br>무게 제한 없음</td></tr>
+        <tr><td><strong>개인 소지품</strong></td><td class="wrap-cell">추가 1개 · 40×30×15cm<br>(노트북·서류가방·핸드백 중 1개, 앞좌석 아래)</td><td class="wrap-cell">없음 — 위 기내 가방 1개가 전부<br><span style="color:var(--text-muted);">면세 쇼핑백도 가방 안에 넣어야 추가요금 없음</span></td></tr>
+        <tr><td><strong>위탁 수하물</strong></td><td class="wrap-cell">1인 1개 · <strong>23kg</strong> 이하<br>3면 합 158cm 이하</td><td class="wrap-cell">구매한 무게(아래 표) · 1인 1개<br>3면 합 158cm 이하</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">28인치 캐리어(3면 합 156cm)는 Vueling(158cm) 규정 통과 — 무게만 20kg 이내로 맞추면 됨. Vueling은 최저가 요금제일수록 위탁수하물이 기본 요금에서 빠지는 경우가 많으니 예약 시 요금제 확인할 것. 인천↔바르셀로나·파리↔인천 구간(아시아나)은 풀서비스 항공사 기준이라 별개(위 23kg 위탁수하물 문단 참고).</p>
+
+  <p class="subtitle" style="margin:18px 0 10px;">Vueling 위탁 수하물 구매 내역 (모두 가방 1개씩)</p>
+  <div class="table-scroll">
+    <table class="bag" style="min-width:420px;">
+      <thead><tr><th>누구</th><th>1/3 바르셀로나→로마</th><th>1/8 피렌체→파리</th></tr></thead>
+      <tbody>
+        <tr><td>아빠</td><td><span class="kg rome">20kg</span></td><td><span class="kg paris">25kg</span></td></tr>
+        <tr><td>성호</td><td><span class="kg rome">20kg</span></td><td><span class="kg paris">25kg</span></td></tr>
+        <tr><td>엄마</td><td><span class="kg rome">15kg</span></td><td><span class="kg paris">20kg</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="bag-tip">무게에는 <strong>빈 캐리어 무게도 포함</strong>됩니다. 28인치(빈 무게 5.5kg)에 엄마 15kg이면 실제로 넣을 수 있는 짐은 약 9.5kg — 1/3에는 가벼운 짐을 엄마 가방에 넣으세요. 28인치(3면 합 156cm)는 158cm 기준을 통과합니다.</p>
+
+  <div class="bag-grid">
+    <div class="bag-card">
+      <h3>💧 기내 반입 액체류</h3>
+      <ul>
+        <li class="ok">용기 하나당 <strong>100ml 이하</strong>만 가능</li>
+        <li class="no">100ml 넘는 용기는 내용물이 조금만 남아도 반입 불가</li>
+        <li class="ok">모든 용기를 <strong>1L 투명 지퍼백 1개</strong>에 넣고 지퍼를 완전히 잠그기 (1인 1개)</li>
+        <li>보안검색대에서 지퍼백을 꺼내 노트북과 함께 바구니에 따로 올리기</li>
+      </ul>
+      <p class="muted" style="margin:8px 0 0;">물·음료·화장품·향수·치약·젤·스프레이 모두 해당. 100ml 넘는 화장품·향수는 위탁 수하물로.</p>
+    </div>
+    <div class="bag-card">
+      <h3>✅ 액체류 예외</h3>
+      <ul>
+        <li><strong>면세점 구매품</strong>: 영수증이 든 보안봉투(STEB)에 밀봉된 상태면 100ml 넘어도 가능</li>
+        <li><strong>의약품</strong>: 비행 중 필요한 액체 약은 제한 예외 (처방전·영문 소견서 지참 권장)</li>
+        <li><strong>유아식</strong>: 이유식·분유 예외</li>
+      </ul>
+    </div>
+    <div class="bag-card">
+      <h3>🔋 보조배터리 (Vueling)</h3>
+      <ul>
+        <li class="no"><strong>위탁 수하물에 절대 넣지 말 것</strong> — 기내 반입만 가능</li>
+        <li class="ok">100Wh 이하(약 27,000mAh 이하): 1인 <strong>최대 2개</strong></li>
+        <li>100~160Wh: 항공사 사전 승인 필요 · 160Wh 초과: 전면 금지</li>
+        <li class="no">머리 위 선반 X → 몸에 지니거나 앞좌석 주머니에</li>
+        <li class="no">비행 중 보조배터리로 충전하기·보조배터리 충전하기 <strong>모두 금지</strong></li>
+        <li>단자는 파우치·절연 테이프로 가리기. 파손·개조 배터리는 반입 거부</li>
+      </ul>
+      <p class="muted" style="margin:8px 0 0;">탑승 전 공항에서 휴대폰을 미리 완충해 두세요.</p>
+    </div>
+  </div>
+  <p class="note">아시아나 기내 반입 제한 물품: <a href="https://www.koreanair.com/contents/plan-your-travel/baggage/restricted-item" target="_blank" rel="noopener">대한항공 기내 반입 제한 물품 안내</a> · 액체류 100ml·1L 지퍼백 규정은 유럽·한국 공항 보안검색에 공통으로 적용됩니다.</p>
 
   <h2>예상 경비</h2>
   <p class="subtitle" style="margin-bottom:14px;">4인 가족. 항공권은 2026-10-08 확정 노선·가격 반영, 숙소·식비는 추정</p>
